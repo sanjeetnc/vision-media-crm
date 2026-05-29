@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-black text-white p-10">
+
+    <div class="flex justify-between items-center mb-10">
+
+        <div>
+
+            <h1 class="text-5xl font-bold">
+                Leads
+            </h1>
+
+            <p class="text-zinc-500 mt-2">
+                Manage all incoming inquiries
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="space-y-6">
+
+        {% for inquiry in inquiries %}
+
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+
+            <div class="flex justify-between items-start">
+
+                <div>
+
+                    <h2 class="text-2xl font-bold">
+                        {{ inquiry.business }}
+                    </h2>
+
+                    <p class="text-zinc-400 mt-1">
+                        {{ inquiry.name }}
+                    </p>
+
+                </div>
+
+                <span class="
+                    px-4 py-2 rounded-xl text-sm
+
+                    {% if inquiry.status == 'New' %}
+                        bg-yellow-500/20 text-yellow-400
+                    {% elif inquiry.status == 'Contacted' %}
+                        bg-blue-500/20 text-blue-400
+                    {% else %}
+                        bg-green-500/20 text-green-400
+                    {% endif %}
+                ">
+                    {{ inquiry.status }}
+                </span>
+
+            </div>
+
+            <div class="mt-6 space-y-2 text-zinc-500">
+
+                <p>Email: {{ inquiry.email }}</p>
+
+                <p>Phone: {{ inquiry.phone }}</p>
+
+                <p class="text-zinc-400 mt-4">
+                    {{ inquiry.message }}
+                </p>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="text-zinc-500">
+            No inquiries yet.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

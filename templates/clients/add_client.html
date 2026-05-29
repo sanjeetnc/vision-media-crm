@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-black text-white flex items-center justify-center">
+
+    <div class="w-full max-w-2xl bg-zinc-900 border border-zinc-800 rounded-3xl p-10">
+
+        <h1 class="text-4xl font-bold mb-8">
+            Add Client
+        </h1>
+
+        <form method="POST" class="space-y-6">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Client Name"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+
+            <input
+                type="text"
+                name="company"
+                placeholder="Company Name"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+
+            <input
+                type="text"
+                name="phone"
+                placeholder="Phone Number"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+
+            <button
+                type="submit"
+                class="w-full bg-white text-black py-4 rounded-2xl font-semibold"
+            >
+
+                Save Client
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

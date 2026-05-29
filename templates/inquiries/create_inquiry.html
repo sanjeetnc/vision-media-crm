@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-black text-white flex items-center justify-center p-10">
+
+    <div class="w-full max-w-3xl bg-zinc-900 border border-zinc-800 rounded-3xl p-10">
+
+        <h1 class="text-5xl font-bold mb-4">
+            Start Your Project
+        </h1>
+
+        <p class="text-zinc-500 mb-10">
+            Tell us about your business requirements.
+        </p>
+
+        <form method="POST" class="space-y-6">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+
+            <input
+                type="text"
+                name="business"
+                placeholder="Business Name"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+
+            <input
+                type="text"
+                name="phone"
+                placeholder="Phone Number"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+
+            <textarea
+                name="message"
+                rows="6"
+                placeholder="Tell us about your project"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            ></textarea>
+
+            <button
+                type="submit"
+                class="w-full bg-white text-black py-4 rounded-2xl font-semibold"
+            >
+
+                Submit Inquiry
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

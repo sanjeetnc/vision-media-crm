@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-black text-white p-10">
+
+    <div class="flex justify-between items-center mb-10">
+
+        <div>
+
+            <h1 class="text-5xl font-bold">
+                Projects
+            </h1>
+
+            <p class="text-zinc-500 mt-2">
+                Manage all active projects
+            </p>
+
+        </div>
+
+        <a href="/projects/add/"
+           class="bg-white text-black px-6 py-3 rounded-2xl font-semibold">
+
+            + New Project
+
+        </a>
+
+    </div>
+
+    <div class="grid grid-cols-3 gap-6">
+
+        {% for project in projects %}
+
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+
+            <div class="flex justify-between items-center mb-5">
+
+                <a href="{% url 'project_detail' project.id %}">
+                    <div class="project-card">
+                        {{ project.title }}
+                    </div>
+                </a>
+
+                <span class="
+                    px-4 py-2 rounded-xl text-sm
+
+                    {% if project.status == 'Active' %}
+                        bg-green-500/20 text-green-400
+                    {% elif project.status == 'Pending' %}
+                        bg-yellow-500/20 text-yellow-400
+                    {% else %}
+                        bg-blue-500/20 text-blue-400
+                    {% endif %}
+                ">
+                    {{ project.status }}
+                </span>
+
+            </div>
+
+            <p class="text-zinc-400 mb-4">
+                {{ project.description }}
+            </p>
+
+            <div class="space-y-2 text-sm text-zinc-500">
+
+                <p>
+                    Client: {{ project.client.company }}
+                </p>
+
+                <p>
+                    Budget: ₹{{ project.budget }}
+                </p>
+
+            </div>
+            {% if project.project_file %}
+
+            <a
+                href="{{ project.project_file.url }}"
+                target="_blank"
+                class="inline-block mt-5 bg-white text-black px-4 py-2 rounded-xl text-sm font-semibold"
+            >
+
+                View File
+
+            </a>
+
+            {% endif %}
+        </div>
+
+        {% empty %}
+
+        <div class="text-zinc-500">
+            No projects available.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-black text-white p-10">
+
+    <div class="mb-8">
+
+        <h1 class="text-4xl font-bold">
+            {{ project.title }}
+        </h1>
+
+        <p class="text-zinc-500 mt-2">
+            {{ project.client.company }}
+        </p>
+
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+
+        <div class="bg-zinc-900 p-6 rounded-3xl">
+            <p class="text-zinc-500">
+                Status
+            </p>
+
+            <h3 class="text-2xl font-bold mt-2">
+                {{ project.status }}
+            </h3>
+        </div>
+
+        <div class="bg-zinc-900 p-6 rounded-3xl">
+            <p class="text-zinc-500">
+                Budget
+            </p>
+
+            <h3 class="text-2xl font-bold mt-2">
+                ₹{{ project.budget }}
+            </h3>
+        </div>
+
+        <div class="bg-zinc-900 p-6 rounded-3xl">
+            <p class="text-zinc-500">
+                Client
+            </p>
+
+            <h3 class="text-2xl font-bold mt-2">
+                {{ project.client.company }}
+            </h3>
+        </div>
+
+    </div>
+
+    <div class="bg-zinc-900 rounded-3xl p-8 mb-8">
+
+        <h2 class="text-2xl font-bold mb-4">
+            Description
+        </h2>
+
+        <p>
+            {{ project.description }}
+        </p>
+
+    </div>
+
+    {% if project.project_file %}
+
+    <div class="bg-zinc-900 rounded-3xl p-8">
+
+        <h2 class="text-2xl font-bold mb-4">
+            Deliverable
+        </h2>
+
+        <a
+            href="{{ project.project_file.url }}"
+            class="bg-white text-black px-6 py-3 rounded-xl inline-block"
+        >
+            Download File
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

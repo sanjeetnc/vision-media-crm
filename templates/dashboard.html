@@ -1,0 +1,369 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="flex h-screen bg-black text-white overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-72 bg-zinc-950 border-r border-zinc-800 flex flex-col">
+
+        <!-- LOGO -->
+        <div class="p-8 border-b border-zinc-800">
+            <h1 class="text-3xl font-bold tracking-tight">
+                Vision Media
+            </h1>
+
+            <p class="text-zinc-500 text-sm mt-2">
+                Agency Management System
+            </p>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="flex-1 p-6 space-y-3">
+
+            <a href="#"
+               class="flex items-center gap-3 bg-white text-black px-5 py-4 rounded-2xl font-semibold">
+
+                Dashboard
+
+            </a>
+
+            <a href="#"
+               class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-zinc-900 transition">
+
+                Clients
+
+            </a>
+
+            <a href="#"
+               class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-zinc-900 transition">
+
+                Projects
+
+            </a>
+
+            <a href="#"
+               class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-zinc-900 transition">
+
+                Leads
+
+            </a>
+
+            <a href="#"
+               class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-zinc-900 transition">
+
+                Analytics
+
+            </a>
+
+            <a href="#"
+               class="flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-zinc-900 transition">
+
+                Settings
+
+            </a>
+
+        </nav>
+
+        <!-- USER -->
+        <div class="p-6 border-t border-zinc-800">
+
+            <div class="bg-zinc-900 p-4 rounded-2xl">
+
+                <p class="font-semibold">
+                    Sanjit
+                </p>
+
+                <p class="text-zinc-500 text-sm">
+                    Administrator
+                </p>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="flex-1 overflow-y-auto">
+
+        <!-- TOPBAR -->
+        <div class="flex justify-between items-center px-10 py-8 border-b border-zinc-900">
+
+            <div>
+
+                <h2 class="text-4xl font-bold">
+                    Dashboard
+                </h2>
+
+                <p class="text-zinc-500 mt-2">
+                    Welcome back, manage your agency efficiently.
+                </p>
+
+            </div>
+
+            <a href="/projects/add/"
+            class="bg-white text-black px-6 py-3 rounded-2xl font-semibold hover:scale-105 transition">
+                + New Project
+            </a>
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="p-10">
+
+            <!-- STATS -->
+            <div class="grid grid-cols-3 gap-6 mb-10">
+
+                <a href="/clients/">
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-white transition">
+
+                    <p class="text-zinc-500 mb-3">
+                        Total Clients
+                    </p>
+
+                    <h3 class="text-5xl font-bold">
+                        {{ total_clients}}
+                    </h3>
+
+                </div>
+                </a>
+
+                <a href="/clients/">
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-white transition">
+
+                    <p class="text-zinc-500 mb-3">
+                        Active Projects
+                    </p>
+
+                    <h3 class="text-5xl font-bold">
+                        {{ active_projects }}
+                    </h3>
+
+                </div>
+                </a>
+
+                <a href="/clients/">
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-white transition">
+                    <p class="text-zinc-500 mb-3">
+                        Revenue
+                    </p>
+
+                    <h3 class="text-5xl font-bold">
+                        ₹{{revenue}}
+                    </h3>
+
+                </div>
+                </a>
+            </div>
+
+            <!-- ANALYTICS -->
+
+            <div class="grid grid-cols-2 gap-6 mb-10">
+
+                <!-- PROJECT STATUS -->
+
+                <a href="/clients/">
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-white transition">
+                    <h3 class="text-2xl font-bold mb-8">
+                        Project Analytics
+                    </h3>
+
+                    <div class="space-y-6">
+
+                        <!-- ACTIVE -->
+
+                        <div>
+
+                            <div class="flex justify-between mb-2">
+
+                                <span class="text-zinc-400">
+                                    Active
+                                </span>
+
+                                <span>
+                                    {{ active_projects }}
+                                </span>
+
+                            </div>
+
+                            <div class="w-full bg-zinc-800 rounded-full h-3">
+
+                                <div
+                                    class="bg-green-400 h-3 rounded-full"
+                                    style="width:
+                                    {% widthratio active_projects total_projects 100 %}%"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PENDING -->
+
+                        <div>
+
+                            <div class="flex justify-between mb-2">
+
+                                <span class="text-zinc-400">
+                                    Pending
+                                </span>
+
+                                <span>
+                                    {{ pending_projects }}
+                                </span>
+
+                            </div>
+
+                            <div class="w-full bg-zinc-800 rounded-full h-3">
+
+                                <div
+                                    class="bg-yellow-400 h-3 rounded-full"
+                                    style="width:
+                                    {% widthratio pending_projects total_projects 100 %}%"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- COMPLETED -->
+
+                        <div>
+
+                            <div class="flex justify-between mb-2">
+
+                                <span class="text-zinc-400">
+                                    Completed
+                                </span>
+
+                                <span>
+                                    {{ completed_projects }}
+                                </span>
+
+                            </div>
+
+                            <div class="w-full bg-zinc-800 rounded-full h-3">
+
+                                <div
+                                    class="bg-blue-400 h-3 rounded-full"
+                                    style="width:
+                                    {% widthratio completed_projects total_projects 100 %}%"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                </a>
+                <!-- REVENUE CARD -->
+
+                <a href="/clients/">
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-white transition">
+
+                    <h3 class="text-2xl font-bold mb-8">
+                        Revenue Overview
+                    </h3>
+
+                    <div class="flex items-end gap-4 h-64">
+
+                        <div class="flex-1 bg-zinc-800 rounded-t-3xl h-32"></div>
+
+                        <div class="flex-1 bg-zinc-700 rounded-t-3xl h-44"></div>
+
+                        <div class="flex-1 bg-zinc-600 rounded-t-3xl h-24"></div>
+
+                        <div class="flex-1 bg-white rounded-t-3xl h-56"></div>
+
+                        <div class="flex-1 bg-zinc-700 rounded-t-3xl h-40"></div>
+
+                    </div>
+
+                    <div class="flex justify-between mt-6 text-zinc-500 text-sm">
+
+                        <span>Jan</span>
+                        <span>Feb</span>
+                        <span>Mar</span>
+                        <span>Apr</span>
+                        <span>May</span>
+
+                    </div>
+
+                </div>
+                </a>
+            </div>
+
+            <!-- RECENT PROJECTS -->
+            <a href="/clients/">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-white transition">
+
+                <div class="flex justify-between items-center mb-8">
+
+                    <h3 class="text-2xl font-bold">
+                        Recent Projects
+                    </h3>
+
+                    <button class="text-zinc-400 hover:text-white transition">
+                        View All
+                    </button>
+
+                </div>
+
+                <div class="space-y-5">
+
+                    {% for project in recent_projects %}
+
+                    <a href="/projects/"
+                        class="flex justify-between items-center bg-zinc-950 p-5 rounded-2xl hover:bg-zinc-800 transition">
+
+                        <div>
+
+                            <h4 class="font-semibold text-lg">
+                                {{ project.title }}
+                            </h4>
+
+                            <p class="text-zinc-500 text-sm mt-1">
+                                {{ project.client.company }}
+                            </p>
+
+                        </div>
+
+                        <span class="
+                            px-4 py-2 rounded-xl text-sm
+
+                            {% if project.status == 'Active' %}
+                                bg-green-500/20 text-green-400
+                            {% elif project.status == 'Pending' %}
+                                bg-yellow-500/20 text-yellow-400
+                            {% else %}
+                                bg-blue-500/20 text-blue-400
+                            {% endif %}
+                        ">
+                            {{ project.status }}
+                        </span>
+
+                    </a>
+
+                    {% empty %}
+
+                    <div class="text-zinc-500">
+                        No recent projects.
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

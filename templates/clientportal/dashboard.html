@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="p-8">
+
+    <div class="mb-10">
+
+        <h1 class="text-4xl font-bold">
+            Welcome, {{ client.name }}
+        </h1>
+
+        <p class="text-zinc-400 mt-2">
+            {{ client.company }}
+        </p>
+
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+
+        <div class="bg-zinc-900 rounded-2xl p-6">
+            <h3 class="text-zinc-400">
+                Total Projects
+            </h3>
+
+            <p class="text-4xl font-bold mt-3">
+                {{ projects.count }}
+            </p>
+        </div>
+
+        <div class="bg-zinc-900 rounded-2xl p-6">
+            <h3 class="text-zinc-400">
+                Active Projects
+            </h3>
+
+            <p class="text-4xl font-bold mt-3">
+                {{ projects|length }}
+            </p>
+        </div>
+
+        <div class="bg-zinc-900 rounded-2xl p-6">
+            <h3 class="text-zinc-400">
+                Client
+            </h3>
+
+            <p class="text-xl mt-3">
+                {{ client.company }}
+            </p>
+        </div>
+
+    </div>
+
+    <h2 class="text-2xl font-bold mb-6">
+        My Projects
+    </h2>
+
+    {% for project in projects %}
+
+    <div class="bg-zinc-900 rounded-2xl p-6 mb-5">
+
+        <div class="flex justify-between">
+
+            <h3 class="text-xl font-semibold">
+                {{ project.title }}
+            </h3>
+
+            <span class="px-4 py-2 rounded-full bg-zinc-800">
+                {{ project.status }}
+            </span>
+
+        </div>
+
+        <p class="text-zinc-400 mt-4">
+            {{ project.description }}
+        </p>
+
+        <div class="mt-5">
+            <strong>Budget:</strong>
+            ₹{{ project.budget }}
+        </div>
+        <div class="mt-6">
+
+            <h4 class="font-semibold mb-3">
+                Deliverables
+            </h4>
+
+            {% for deliverable in project.deliverables.all %}
+
+                <a
+                    href="{{ deliverable.file.url }}"
+                    class="block bg-zinc-800 p-3 rounded-lg mb-2 hover:bg-zinc-700"
+                >
+                    📄 {{ deliverable.title }}
+                </a>
+
+            {% empty %}
+
+                <p class="text-zinc-500">
+                    No deliverables uploaded.
+                </p>
+
+            {% endfor %}
+
+        </div>
+        {% if project.project_file %}
+        <div class="mt-4">
+
+            <a
+                href="{{ project.project_file.url }}"
+                class="inline-block bg-white text-black px-4 py-2 rounded-lg"
+            >
+                Download File
+            </a>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="bg-zinc-900 rounded-2xl p-8 text-center">
+
+        <p>No projects assigned yet.</p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-black text-white flex items-center justify-center p-10">
+
+    <div class="w-full max-w-3xl bg-zinc-900 border border-zinc-800 rounded-3xl p-10">
+
+        <h1 class="text-4xl font-bold mb-8">
+            Create Project
+        </h1>
+
+        <form method="POST" enctype="multipart/form-data" class="space-y-6">
+
+            {% csrf_token %}
+
+            <select
+                name="client"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+
+                {% for client in clients %}
+
+                <option value="{{ client.id }}">
+                    {{ client.company }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Project Title"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+
+            <textarea
+                name="description"
+                rows="5"
+                placeholder="Project Description"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            ></textarea>
+
+            <select
+                name="status"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+
+                <option value="Pending">
+                    Pending
+                </option>
+
+                <option value="Active">
+                    Active
+                </option>
+
+                <option value="Completed">
+                    Completed
+                </option>
+
+            </select>
+
+            <input
+                type="number"
+                name="budget"
+                placeholder="Project Budget"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+            >
+            <div>
+
+                <label class="block text-zinc-400 mb-3">
+                    Upload Project File
+                </label>
+
+                <input
+                    type="file"
+                    name="project_file"
+                    class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-4"
+                >
+
+            </div>
+            <button
+                type="submit"
+                class="w-full bg-white text-black py-4 rounded-2xl font-semibold"
+            >
+
+                Create Project
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
